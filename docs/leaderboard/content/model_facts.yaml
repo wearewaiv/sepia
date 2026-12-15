@@ -177,14 +177,14 @@ models:
     base_model_stain: null
     notes: CC BY-NC-ND 4.0; manual gate (institutional e-mail per user).
   mettle:
-    display_name: Mettle (H-optimus-0 scanner-robust fine-tune)
+    display_name: Mettle 1 (pre-release, H-optimus-0 scanner-robust fine-tune)
     access: public  # public, non-commercial (CC BY-NC-ND 4.0)
     organisation: Slideflow Labs
     architecture: ViT-g/14
     method: not stated
     method_evidence:
       quote: 'derived from H-optimus-0'
-      source: https://huggingface.co/slideflow-labs/Mettle
+      source: https://huggingface.co/slideflow-labs/mettle-1
       note: 'The card names the parent and the architecture (ViT-g/14, DINOv2 reg4), not how the backbone or the head was trained; no paper yet.'
     architecture_details: "4 registers (H-optimus-0's DINOv2 ViT) plus a CLS refinement head (16 rank-8 atoms, hidden 256)"
     params_m: 1100
@@ -192,13 +192,37 @@ models:
     stain: H&E
     evidence: 'card: "derived from H-optimus-0. It is designed to improve representation consistency across slide scanners and staining variation". The fine-tuning data is not stated, so the stain is the base''s (H-optimus-0: H&E only).'
     sources:
-    - https://huggingface.co/slideflow-labs/Mettle
+    - https://huggingface.co/slideflow-labs/mettle-1
     - https://huggingface.co/bioptimus/H-optimus-0
     paper: null
-    model_card: https://huggingface.co/slideflow-labs/Mettle
+    model_card: https://huggingface.co/slideflow-labs/mettle-1
     base_model: hoptimus0
     base_model_stain: H&E
-    notes: 'CC BY-NC-ND 4.0, "prerelease"; no paper yet ("An arXiv preprint is forthcoming"). params_m is the base''s ~1.1B; the head adds 1.6M. The benchmark scores the headed CLS (1536-d), the card''s "compatibility" output; the card''s own benchmarks use headed CLS + mean patch (3072-d).'
+    notes: 'CC BY-NC-ND 4.0, "pre-release"; no paper yet ("An arXiv preprint is forthcoming"). The Hub repository was slideflow-labs/Mettle until November 2026, the id the committed results record (revision 42a2b118); the weights are unchanged. params_m is the base''s ~1.1B; the head adds 1.6M. The benchmark scores the headed CLS (1536-d), the card''s "compatibility" output; the card''s own benchmarks use headed CLS + mean patch (3072-d).'
+  mettle15:
+    display_name: Mettle 1.5 (H-optimus-0 scanner-robust fine-tune)
+    access: gated  # automatic approval after accepting the terms; CC BY-NC-ND 4.0
+    organisation: Slideflow Labs
+    architecture: ViT-g/14
+    method: tempering (LoRA)
+    method_evidence:
+      quote: 'Here we introduce "tempering", a fine-tuning method for improving foundation-model consistency using spatially registered images of the same tissue acquired on different scanners'
+      source: https://arxiv.org/abs/2611.31536
+      note: 'The preprint names the tempered H-optimus-0 "Mettle-1.5".'
+    architecture_details: "4 registers (H-optimus-0's DINOv2 ViT) plus a CLS refinement head (16 rank-8 atoms, hidden 256)"
+    params_m: 1100
+    pretraining_corpus: 'Base: H-optimus-0 (>500,000 H&E WSIs). Tempering: public registered collections SCORPION, PLISM and ten prostate specimens from PAR (preprint, Results)'
+    stain: H&E
+    evidence: 'preprint: tempering of "H-optimus-0 on public registered collections, SCORPION, PLISM and ten prostate specimens from the PAR dataset"; all H&E, as the base.'
+    sources:
+    - https://huggingface.co/slideflow-labs/mettle-1.5
+    - https://arxiv.org/abs/2611.31536
+    - https://huggingface.co/bioptimus/H-optimus-0
+    paper: https://arxiv.org/abs/2611.31536
+    model_card: https://huggingface.co/slideflow-labs/mettle-1.5
+    base_model: hoptimus0
+    base_model_stain: H&E
+    notes: 'CC BY-NC-ND 4.0, gated with automatic approval. Successor of the Mettle pre-release (`mettle`); same architecture, new weights. params_m is the base''s ~1.1B; the head adds 1.6M. The benchmark scores the headed CLS (1536-d), as for `mettle`. The preprint reports that PathoROB was used for checkpoint selection and that PLISM was in the tempering data.'
   h0_mini:
     display_name: H0-mini
     access: public
