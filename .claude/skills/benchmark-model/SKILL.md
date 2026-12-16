@@ -141,7 +141,9 @@ uv run --no-sync python -m scripts.robustness_eval.score_agreement --model <mode
 Both write beside the committed ones, in
 `data/out/results/her2_scanner_tiles/`. The tiles are
 `SchuefflerLab/tum-her2-twoscans` at the revision pinned in
-`scripts/hub_revisions.py`; the account of `HF_TOKEN` needs access to it.
+`scripts/hub_revisions.py`: a public dataset with gated access, granted
+automatically once the account of `HF_TOKEN` submits the access form on its
+Hub page.
 See `docs/running.md#her2-cross-scanner-robustness`.
 
 The two ADEL QWK columns take their intervals from the paired bootstrap

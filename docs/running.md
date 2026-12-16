@@ -32,8 +32,9 @@ make setup
 5. `smoke-test` runs `tiny_backbone` on a downloaded dataset.
 
 The all-datasets setup includes the TUM-HER2-TwoScans tiles
-(`SchuefflerLab/tum-her2-twoscans`), which need access granted to the account
-of your `HF_TOKEN`. For an ADEL run with HER2Match only, download ADEL and
+(`SchuefflerLab/tum-her2-twoscans`, about 35 GB). The dataset is public, with gated access: submit the access form on its
+Hugging Face page once with the account of your `HF_TOKEN`; access is
+granted automatically. For an ADEL run with HER2Match only, download ADEL and
 HER2Match and select that external set explicitly:
 
 ```bash
@@ -182,8 +183,10 @@ resources and the longest dataset job.
 The robustness table ranks each model on four equally weighted metrics:
 ADEL QWK on the GT450 and on the AT2 scans of TUM-HER2-TwoScans, QWK
 agreement between the two scanners' predictions, and own-slide tile
-retrieval Recall@1. The tiles are `SchuefflerLab/tum-her2-twoscans`; the
-account of `HF_TOKEN` needs access to it.
+retrieval Recall@1. The tiles are `SchuefflerLab/tum-her2-twoscans`,
+public, with gated access: submit the access form on its
+Hugging Face page once with the account of your `HF_TOKEN`; access is
+granted automatically ([terms and citation](datasets.md#her2_scanner_gt450)).
 
 ```bash
 # 1. Data (skip if `make setup` already ran)

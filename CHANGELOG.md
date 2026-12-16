@@ -12,6 +12,11 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- TUM-HER2-TwoScans (`SchuefflerLab/tum-her2-twoscans`), the tile set of the
+  GT450 and AT2 columns, is public on the Hugging Face Hub with gated access,
+  granted automatically once the access form is submitted. Its pin moves to the
+  release commit `ab561ef`, which holds the same data files as the previous pin
+  `033b494`. The Datasets page gives its citation, licence terms and access.
 - `mettle`: shown as "Mettle 1 (pre-release)" and loaded from `slideflow-labs/mettle-1`,
   the new id of its Hub repository (formerly `slideflow-labs/Mettle`). Same weights; the
   committed results are unchanged.
