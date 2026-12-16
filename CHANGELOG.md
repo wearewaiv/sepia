@@ -9,6 +9,9 @@ All notable changes to this project are documented in this file.
 - `mettle15`: Mettle 1.5 (`slideflow-labs/mettle-1.5`, Slideflow Labs), the released
   successor of the Mettle pre-release, with the pre-release's architecture and loading
   (own model file, client config, model facts, tests).
+- Mettle 1.5's results on all 18 datasets and the HER2 scanner robustness
+  evaluation (H100), with its test-set intervals on the 22 board columns
+  (`docs/leaderboard/data/bootstrap-mettle15-2026-12-16/`).
 
 ### Changed
 

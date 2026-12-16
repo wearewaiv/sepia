@@ -146,19 +146,15 @@ automatically once the account of `HF_TOKEN` submits the access form on its
 Hub page.
 See `docs/running.md#her2-cross-scanner-robustness`.
 
-The two ADEL QWK columns take their intervals from the paired bootstrap
-reports in `docs/leaderboard/data/bootstrap-her2-scanner-<date>/`. A new
-model joins them by a rerun over every board model's ADEL predictions,
-which are not public: a maintainer step. With those copies under
-`results_predictions/`:
+The two ADEL QWK columns take their intervals from bootstrap reports under
+`docs/leaderboard/data/`. A new model joins them with its own report
+directory, `bootstrap-<model>-<date>/`, made from its prediction copies
+(`scripts/copy_run.py`) and listed in `BOOTSTRAPS` of
+`docs/leaderboard/build_her2_robustness.py` and in the interval export
+command (`docs/results_format.md`): a maintainer step. The `SOURCE.md` of
+`bootstrap-mettle15-2026-12-16/` gives how that one was made. Then:
 
 ```bash
-uv run --no-sync python scripts/copy_run.py \
-    "$OUTPUT_DIR/results/adel/<model>/<run>" --dataset adel --model <model>
-for c in her2_scanner_gt450 her2_scanner_at2; do
-  uv run --no-sync python scripts/paired_bootstrap.py "$c" --all-pairs \
-      --json "docs/leaderboard/data/bootstrap-her2-scanner-<date>/$c.json"
-done
 make her2-robustness
 ```
 

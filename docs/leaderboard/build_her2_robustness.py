@@ -14,7 +14,12 @@ from leaderboard.registry import MODELS
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "docs/leaderboard/data"
-BOOTSTRAP = DATA / "bootstrap-her2-scanner-2026-12-08"
+#: The report directories of the two scanner columns; a model's cells come
+#: from the first that has it.
+BOOTSTRAPS = (
+    DATA / "bootstrap-her2-scanner-2026-12-08",
+    DATA / "bootstrap-mettle15-2026-12-16",
+)
 METRICS = ROOT / "data/out/results/her2_scanner_tiles"
 OUTPUT = DATA / "her2_robustness.csv"
 MODEL_IDS = list(MODELS)
@@ -22,8 +27,12 @@ COMPONENTS = ("gt450_qwk", "at2_qwk", "agreement_qwk", "global_r1")
 
 
 def build_rows() -> list[dict]:
-    gt = json.loads((BOOTSTRAP / "her2_scanner_gt450.json").read_text())
-    at = json.loads((BOOTSTRAP / "her2_scanner_at2.json").read_text())
+    gt: dict = {"models": {}}
+    at: dict = {"models": {}}
+    for directory in reversed(BOOTSTRAPS):
+        for merged, column in ((gt, "gt450"), (at, "at2")):
+            report = directory / f"her2_scanner_{column}.json"
+            merged["models"].update(json.loads(report.read_text())["models"])
     values: dict[str, dict] = {}
     for model in MODEL_IDS:
         if model not in gt["models"] or model not in at["models"]:

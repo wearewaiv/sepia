@@ -684,8 +684,8 @@ def test_checkout_board_has_a_matching_interval_for_every_cell(tmp_path):
     )
 
     page = bp.load_inputs(tmp_path)
-    assert len(page["results"]) == 484
-    assert sum(len(values) for values in page["intervals"].values()) == 484
+    assert len(page["results"]) == 506
+    assert sum(len(values) for values in page["intervals"].values()) == 506
     assert {r["modelId"] for r in page["results"]} == models
     rows = {(r["datasetId"], r["modelId"]): r for r in page["results"]}
     assert all(
@@ -696,7 +696,7 @@ def test_checkout_board_has_a_matching_interval_for_every_cell(tmp_path):
     )
 
 
-def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
+def test_checked_interval_inputs_recreate_the_committed_506_row_csv(tmp_path):
     from docs.leaderboard.build_data import REPO_ROOT
 
     data = tmp_path / "data"
@@ -711,6 +711,7 @@ def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
             / "docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08",
             REPO_ROOT
             / "docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08",
+            REPO_ROOT / "docs/leaderboard/data/bootstrap-mettle15-2026-12-16",
         ],
         interval_ledger=REPO_ROOT
         / "docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv",
@@ -721,12 +722,13 @@ def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
         REPO_ROOT / "docs/leaderboard/data/test_intervals.csv"
     ).read_bytes()
     assert rebuilt == committed
-    assert len(rebuilt.decode().splitlines()) == 485
+    assert len(rebuilt.decode().splitlines()) == 507
     before_mtime = (data / "test_intervals.csv").stat().st_mtime_ns
     report_dirs = [
         REPO_ROOT / "docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08",
         REPO_ROOT
         / "docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08",
+        REPO_ROOT / "docs/leaderboard/data/bootstrap-mettle15-2026-12-16",
     ]
     ledger = (
         REPO_ROOT

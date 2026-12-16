@@ -28,5 +28,6 @@ rows from these reports. To rebuild it, or to check it with `--check`:
 uv run python -m docs.leaderboard.build_intervals \
   --interval-ledger docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv \
   docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08 \
-  docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08
+  docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08 \
+  docs/leaderboard/data/bootstrap-mettle15-2026-12-16
 ```

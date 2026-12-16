@@ -119,8 +119,9 @@ python -m docs.leaderboard.build_data
 python -m docs.leaderboard.build_intervals \
   --interval-ledger docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv \
   docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08 \
-  docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08
+  docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08 \
+  docs/leaderboard/data/bootstrap-mettle15-2026-12-16
 python -m docs.leaderboard.build_page
 ```
 
-The exporter verifies report provenance and checksums and matches every bound to the displayed metric, point score and exact run timestamp. The 396 intervals of the 18 other board columns (17 trained and one external) come from the interval ledger in `docs/leaderboard/data/interval-ledger-2026-11-30/`, whose index records the ledger's SHA-256 and that of the interval table it was taken from. The other 88 intervals come from the indexed H100 ADEL/HER2Match and scanner GT450/AT2 reports. Their indexes bind raw report checksums and per-model run timestamps. Source reports are kept without modification; their pairwise tests are not used by the leaderboard. The interval plot and matrix use the same verified bounds.
+The exporter verifies report provenance and checksums and matches every bound to the displayed metric, point score and exact run timestamp. The 22 earlier models' 396 intervals on the 18 other board columns (17 trained and one external) come from the interval ledger in `docs/leaderboard/data/interval-ledger-2026-11-30/`, whose index records the ledger's SHA-256 and that of the interval table it was taken from. 88 intervals come from the indexed H100 ADEL/HER2Match and scanner GT450/AT2 reports, and Mettle 1.5's 22 from `bootstrap-mettle15-2026-12-16/`. Their indexes bind raw report checksums and per-model run timestamps. Source reports are kept without modification; their pairwise tests are not used by the leaderboard. The interval plot and matrix use the same verified bounds.
