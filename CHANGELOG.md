@@ -9,6 +9,9 @@ All notable changes to this project are documented in this file.
 - `mettle15`: Mettle 1.5 (`slideflow-labs/mettle-1.5`, Slideflow Labs), the released
   successor of the Mettle pre-release, with the pre-release's architecture and loading
   (own model file, client config, model facts, tests).
+- Mettle 1.5's results on all 18 datasets and the HER2 scanner robustness
+  evaluation (H100), with its test-set intervals on the 22 board columns
+  (`docs/leaderboard/data/bootstrap-mettle15-2026-12-16/`).
 
 ### Changed
 
@@ -17,9 +20,13 @@ All notable changes to this project are documented in this file.
   granted automatically once the access form is submitted. Its pin moves to the
   release commit `ab561ef`, which holds the same data files as the previous pin
   `033b494`. The Datasets page gives its citation, licence terms and access.
-- `mettle`: shown as "Mettle 1 (pre-release)" and loaded from `slideflow-labs/mettle-1`,
-  the new id of its Hub repository (formerly `slideflow-labs/Mettle`). Same weights; the
-  committed results are unchanged.
+
+### Removed
+
+- `mettle`, the Mettle pre-release (`slideflow-labs/mettle-1`, formerly
+  `slideflow-labs/Mettle`): Mettle 1.5 (`mettle15`) replaces it, so the board keeps
+  one version of the model. Its committed results stay under `data/out/results/` and
+  in v0.1.0; re-registering it would bring them back without a rerun.
 
 ## [0.1.0] - 2026-12-15
 

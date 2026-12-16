@@ -368,16 +368,10 @@ stainnet_b:
     - !path models/stainnet_b_client.yaml
     - !path fake/_model.yaml
 
-mettle:
-  # H-optimus-0's ViT-g/14 reg4 (40 blocks, 1536-d) plus a 1.6M-parameter
-  # CLS head.
-  configs:
-    - !path models/mettle_client.yaml
-    - !path fake/_model.yaml
-
 mettle15:
-  # METTLE 1.5, the released successor of the pre-release above: the same
-  # architecture (ViT-g/14 reg4, 1536-d, 1.6M-parameter CLS head), new weights.
+  # METTLE 1.5, the released successor of the Mettle 1 pre-release, which it
+  # replaces: H-optimus-0's ViT-g/14 reg4 (40 blocks, 1536-d) plus a
+  # 1.6M-parameter CLS head, with new weights.
   configs:
     - !path models/mettle15_client.yaml
     - !path fake/_model.yaml

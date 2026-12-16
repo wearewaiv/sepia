@@ -711,6 +711,7 @@ def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
             / "docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08",
             REPO_ROOT
             / "docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08",
+            REPO_ROOT / "docs/leaderboard/data/bootstrap-mettle15-2026-12-16",
         ],
         interval_ledger=REPO_ROOT
         / "docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv",
@@ -727,6 +728,7 @@ def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
         REPO_ROOT / "docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08",
         REPO_ROOT
         / "docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08",
+        REPO_ROOT / "docs/leaderboard/data/bootstrap-mettle15-2026-12-16",
     ]
     ledger = (
         REPO_ROOT

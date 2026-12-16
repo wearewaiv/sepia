@@ -40,7 +40,7 @@ your work, please cite the authors of the corresponding datasets.**
 
 GENCI allocation 2026-A0201012519 provided access to IDRIS's Jean Zay
 supercomputer. Oskar Thaeter (Technical University of Munich) supplied the
-H-Optimus-1 and RudolfV-2 evaluations and the H100 ADEL and HER2 results.
+H-Optimus-1, RudolfV-2 and Mettle 1.5 evaluations and the H100 ADEL and HER2 results.
 
 ## Licence
 

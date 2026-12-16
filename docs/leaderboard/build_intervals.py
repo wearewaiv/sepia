@@ -8,6 +8,8 @@ import json
 import math
 from pathlib import Path
 
+from leaderboard.registry import MODELS
+
 FIELDS = (
     "dataset",
     "model",
@@ -142,9 +144,20 @@ def read_interval_ledger(
         (dataset, model) for dataset in dataset_ids for model in model_ids
     }
     entries = {}
+    #: Rows of models no longer registered. The board drops such a model
+    #: (`build_data._drop_deregistered_models`), so its rows still count
+    #: toward the ledger's declared coverage but are not exported.
+    deregistered: set[tuple[str, str]] = set()
     for row in rows:
         key = (row["dataset"], row["model"])
-        if key in entries or key not in expected or key not in scores:
+        if key in entries or key in deregistered or key not in expected:
+            raise ValueError(
+                f"Unexpected or duplicate interval ledger row: {key}"
+            )
+        if row["model"] not in MODELS:
+            deregistered.add(key)
+            continue
+        if key not in scores:
             raise ValueError(
                 f"Unexpected or duplicate interval ledger row: {key}"
             )
@@ -158,10 +171,16 @@ def read_interval_ledger(
         ):
             raise ValueError(f"Interval ledger row is stale for {key}")
         entries[key] = tuple(row[field] for field in FIELDS)
-    if set(entries) != expected:
+    if set(entries) | deregistered != expected:
         raise ValueError(
             f"Interval ledger does not cover its declared selection: "
-            f"missing {len(expected - set(entries))} rows"
+            f"missing {len(expected - set(entries) - deregistered)} rows"
+        )
+    if deregistered:
+        names = ", ".join(sorted({model for _, model in deregistered}))
+        print(
+            f"Interval ledger: left out {len(deregistered)} rows of models "
+            f"no longer registered ({names})."
         )
     return entries
 
