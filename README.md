@@ -13,7 +13,7 @@
   <a href="https://wearewaiv.github.io/sepia/leaderboard/"><img alt="Leaderboard" src="https://img.shields.io/badge/leaderboard-view-1B96A3"></a>
   <a href="LICENSE"><img alt="Licence: CC BY-NC 4.0" src="https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey"></a>
 <!-- generated:versions -->
-  <a href="https://github.com/wearewaiv/sepia/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-835330"></a>
+  <a href="https://github.com/wearewaiv/sepia/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.2.0-835330"></a>
   <a href="pyproject.toml"><img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB?logo=python&logoColor=white"></a>
 <!-- /generated:versions -->
   <a href="https://github.com/wearewaiv/sepia/actions/workflows/validate.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/wearewaiv/sepia/validate.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
