@@ -9,33 +9,46 @@ from pathlib import Path
 
 import pandas as pd
 
+from docs.leaderboard.build_intervals import report_dirs
 from leaderboard.ranking import board_order, rank_complete_models
 from leaderboard.registry import MODELS
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "docs/leaderboard/data"
-#: The report directories of the two scanner columns; a model's cells come
-#: from the first that has it.
-BOOTSTRAPS = (
-    DATA / "bootstrap-her2-scanner-2026-12-08",
-    DATA / "bootstrap-mettle15-2026-12-16",
-)
 METRICS = ROOT / "data/out/results/her2_scanner_tiles"
 OUTPUT = DATA / "her2_robustness.csv"
 MODEL_IDS = list(MODELS)
 COMPONENTS = ("gt450_qwk", "at2_qwk", "agreement_qwk", "global_r1")
 
 
+def scanner_cells(column: str) -> dict[str, dict]:
+    """Each model's cell of the `her2_scanner_<column>` reports, from every
+    bootstrap report directory that has one (`report_dirs`). A model in
+    two directories must have the same cell in both.
+    """
+    cells: dict[str, dict] = {}
+    origin: dict[str, str] = {}
+    for directory in report_dirs(DATA):
+        report = directory / f"her2_scanner_{column}.json"
+        if not report.is_file():
+            continue
+        for model, cell in json.loads(report.read_text())["models"].items():
+            if model in cells and cells[model] != cell:
+                raise ValueError(
+                    f"{model}: different her2_scanner_{column} cells in "
+                    f"{origin[model]} and {directory.name}"
+                )
+            cells[model] = cell
+            origin.setdefault(model, directory.name)
+    return cells
+
+
 def build_rows() -> list[dict]:
-    gt: dict = {"models": {}}
-    at: dict = {"models": {}}
-    for directory in reversed(BOOTSTRAPS):
-        for merged, column in ((gt, "gt450"), (at, "at2")):
-            report = directory / f"her2_scanner_{column}.json"
-            merged["models"].update(json.loads(report.read_text())["models"])
+    gt = scanner_cells("gt450")
+    at = scanner_cells("at2")
     values: dict[str, dict] = {}
     for model in MODEL_IDS:
-        if model not in gt["models"] or model not in at["models"]:
+        if model not in gt or model not in at:
             print(f"Skipped {model}: no paired bootstrap result")
             continue
         agreement = json.loads(
@@ -44,7 +57,7 @@ def build_rows() -> list[dict]:
         retrieval = json.loads(
             (METRICS / f"retrieval_metrics_{model}.json").read_text()
         )
-        gt_row, at_row = gt["models"][model], at["models"][model]
+        gt_row, at_row = gt[model], at[model]
         qwk_agreement = agreement["metrics"]["agreement_qwk"]
         values[model] = {
             "gt450_qwk": float(gt_row["value"]),

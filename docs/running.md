@@ -211,18 +211,15 @@ reports, a maintainer step (section 4 of
 `.claude/skills/benchmark-model/SKILL.md`).
 
 ADEL, HER2Match and both scanner columns use the same H100-fitted heads.
-Their intervals come from the bootstrap reports in
-`docs/leaderboard/data/bootstrap-*-2026-12-08/` (Mettle 1.5's from
-`bootstrap-mettle15-2026-12-16/`), whose `SOURCE.md` give the
+Their intervals come from the bootstrap report directories,
+`docs/leaderboard/data/bootstrap-*/`, whose `SOURCE.md` give the
 runs, the resampling units and the draws. To check
-`docs/leaderboard/data/test_intervals.csv` against them:
+`docs/leaderboard/data/test_intervals.csv` against them (the exporter reads
+every such directory):
 
 ```bash
 uv run python -m docs.leaderboard.build_intervals --check \
-  --interval-ledger docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv \
-  docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08 \
-  docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08 \
-  docs/leaderboard/data/bootstrap-mettle15-2026-12-16
+  --interval-ledger docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv
 ```
 
 A scanner tile cache is fingerprinted with the model's effective
