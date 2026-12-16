@@ -1,9 +1,10 @@
 """METTLE 1.5 (slideflow-labs/mettle-1.5): a timm ViT-g/14 reg4 and a CLS
 refinement head, in transformers remote code.
 
-The released successor of the Mettle pre-release (`leaderboard/models/mettle`):
-the same remote `MettleModel` class and architecture (H-optimus-0's backbone,
-a 16-atom rank-8 head with hidden width 256, 224 px input), different weights.
+The released successor of the Mettle 1 pre-release (`slideflow-labs/mettle-1`),
+which it replaces on the board: the same remote `MettleModel` class and
+architecture (H-optimus-0's backbone, a 16-atom rank-8 head with hidden width
+256, 224 px input), different weights.
 Kept in its own file, as `docs/adding_a_model.md` asks of custom models.
 """
 

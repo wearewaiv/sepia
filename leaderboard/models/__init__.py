@@ -21,7 +21,6 @@ from .hibou_l import model as hibou_l
 from .hoptimus0 import model as hoptimus0
 from .hoptimus1 import model as hoptimus1
 from .kaiko_vit_b8 import model as kaiko_vit_b8
-from .mettle import model as mettle
 from .mettle15 import model as mettle15
 from .midnight import model as midnight
 from .nemo_open import model as nemo_open
@@ -48,7 +47,6 @@ MODELS: dict[str, Callable[..., Any]] = {
     "hoptimus1": hoptimus1.build,
     "kaiko_vit_b8": kaiko_vit_b8.build,
     "midnight": midnight.build,
-    "mettle": mettle.build,
     "mettle15": mettle15.build,
     "nemo_open": nemo_open.build,
     "omni_l": omni_l.build,
