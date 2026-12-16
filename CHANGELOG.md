@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Added
 
 - `mettle15`: Mettle 1.5 (`slideflow-labs/mettle-1.5`, Slideflow Labs), the released
@@ -12,6 +14,10 @@ All notable changes to this project are documented in this file.
 - Mettle 1.5's results on all 18 datasets and the HER2 scanner robustness
   evaluation (H100), with its test-set intervals on the 22 board columns
   (`docs/leaderboard/data/bootstrap-mettle15-2026-12-16/`).
+- A reproducibility page (`docs/reproducibility.md`, under Guides): which tasks
+  rerun exactly, where differences come from (the metadata row order, the GPU
+  class, the dense tasks' CUDA kernels), and a checklist for comparing a rerun
+  with a committed result.
 
 ### Changed
 
@@ -32,10 +38,22 @@ All notable changes to this project are documented in this file.
   one version of the model. Its committed results stay under `data/out/results/` and
   in v0.1.0; re-registering it would bring them back without a rerun.
 
+### Fixed
+
+- MIHIC's metadata generator writes the rows sorted by id, so two extractions of
+  the same Zenodo archive give the same file, and training with the same seed
+  draws the same batches. Metadata already written is not regenerated.
+- `setup_repo models` and `setup_repo all` exit 1 when a model's weights fail to
+  cache (a Hub error or the network), so a script does not go on without them.
+  Access states (`no_token`, `gated_denied`, `not_found`) are still reported
+  without failing setup.
+- Code checks no longer fail at checkout on pull requests from forks.
+
 ## [0.1.0] - 2026-12-15
 
 First public release, accompanying the Sepia preprint
 ([arXiv:2612.16520](https://arxiv.org/abs/2612.16520)): the benchmark code,
 dataset loaders and splits, the committed results and the leaderboard.
 
+[0.2.0]: https://github.com/wearewaiv/sepia/releases/tag/v0.2.0
 [0.1.0]: https://github.com/wearewaiv/sepia/releases/tag/v0.1.0

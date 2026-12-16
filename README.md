@@ -13,7 +13,7 @@
   <a href="https://wearewaiv.github.io/sepia/leaderboard/"><img alt="Leaderboard" src="https://img.shields.io/badge/leaderboard-view-1B96A3"></a>
   <a href="LICENSE"><img alt="Licence: CC BY-NC 4.0" src="https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey"></a>
 <!-- generated:versions -->
-  <a href="https://github.com/wearewaiv/sepia/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-835330"></a>
+  <a href="https://github.com/wearewaiv/sepia/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.2.0-835330"></a>
   <a href="pyproject.toml"><img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB?logo=python&logoColor=white"></a>
 <!-- /generated:versions -->
   <a href="https://github.com/wearewaiv/sepia/actions/workflows/validate.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/wearewaiv/sepia/validate.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
@@ -26,6 +26,11 @@
 We introduce **Sepia**, an open evaluation framework for pathology foundation models (FMs) on IHC. It brings together 17 public datasets spanning 33 markers and 11 organ and tissue groups, organised into 22 evaluation columns across seven task families, from cell detection and segmentation to slide-level clinical endpoints.
 
 Sepia also evaluates pathology FMs robustness using a unique paired HER2 dataset created by the Schüffler Lab (Technical University of Munich): a robustness leaderboard measures both grading agreement and feature similarity between Leica AT2 and GT450 scanners.
+
+
+## News
+
+- **16 December 2026, v0.2.0.** [Mettle 1.5](https://huggingface.co/slideflow-labs/mettle-1.5) (Slideflow Labs), a scanner-robust fine-tune of H-optimus-0, joins the [leaderboard](https://wearewaiv.github.io/sepia/leaderboard/) and replaces the Mettle 1 pre-release. It ranks 10th of 22 overall and 3rd in HER2 scanner robustness. Thanks to [@siddhir](https://github.com/siddhir) for contributing it ([#2](https://github.com/wearewaiv/sepia/pull/2)).
 
 
 ## Get started
