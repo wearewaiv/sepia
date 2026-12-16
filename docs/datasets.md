@@ -197,8 +197,39 @@ The Institute of Pathology at the Technical University of Munich contributed pai
 
 Registration aligns the two views of each glass slide using SIFT keypoints, an affine transform, phase correlation and local distortion correction. The evaluation uses matched 224 px tiles at 0.5 µm/px from patient tissue, excluding controls and artefacts. Each case contributes ten seeded bags of up to 1,000 tiles with identical coordinates across views. All 60 ADEL heads score every bag. The reported reference-grade QWK uses bag predictions, and its confidence interval resamples cases with all associated bags.
 
-- **Licence:** CC BY-NC-ND 4.0, gated access.
-- **Hugging Face:** `SchuefflerLab/tum-her2-twoscans`.
+The dataset card describes [how the dataset was made](https://huggingface.co/datasets/SchuefflerLab/tum-her2-twoscans#how-the-dataset-was-made): case selection, labels, tissue selection, registration and quality control.
+
+- **Citation:** Thaeter and Schüffler, TUM-HER2-TwoScans: paired scans of 200 breast cancer HER2 IHC slides, Hugging Face (2026). The card also asks for the Sepia preprint ([arXiv:2612.16520](https://arxiv.org/abs/2612.16520)).
+- **Licence:** CC BY-NC-ND 4.0. **Data:** [Hugging Face](https://huggingface.co/datasets/SchuefflerLab/tum-her2-twoscans), public with gated access. Submit the access form once with the account of your `HF_TOKEN`; access is granted automatically. The form's terms: non-commercial research or education only, no sharing of the dataset or any part of it (colleagues request access themselves), no attempt to identify a patient, no clinical use, and citation of the dataset.
+- **Hugging Face:** `SchuefflerLab/tum-her2-twoscans`, the release itself, pinned in `scripts/hub_revisions.py`. About 35 GB in 200 Parquet files, one per slide.
+- **Cite the authors:** yes; citing the dataset is a condition of access.
+
+<details markdown="1">
+<summary>BibTeX</summary>
+
+```bibtex
+@misc{tum_her2_twoscans,
+  title        = {{TUM-HER2-TwoScans}: paired scans of 200 breast cancer HER2 IHC slides},
+  author       = {Thaeter, Oskar and Sch{\"u}ffler, Peter},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/datasets/SchuefflerLab/tum-her2-twoscans}}
+}
+
+@misc{filiot2026sepia,
+  title         = {{Sepia}: A Public Framework for Evaluating Pathology Foundation Models on Immunohistochemistry},
+  author        = {Filiot, Alexandre and Thaeter, Oskar and Gaury, Valentin and Reboud, Jean-Fran{\c{c}}ois and
+                   Samuelsson, Elin and Castel, Debora and Boulet, Axel and Mestl, Julia and St{\"o}gbauer, Fabian and
+                   Lubrano, M{\'e}lanie and Schmauch, Beno{\^\i}t and Guillou, Lionel and Sch{\"u}ffler, Peter},
+  year          = {2026},
+  eprint        = {2612.16520},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.16520}
+}
+```
+
+</details>
 
 #### <a id="hancock"></a>HANCOCK (`hancock`)
 

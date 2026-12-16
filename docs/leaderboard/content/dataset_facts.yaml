@@ -224,7 +224,7 @@ datasets:
     stain_and_markers: HER2 IHC; slide-level score from the routine report, 0 / 1+ / 2+ / 3+ (50 slides each)
     source:
       paper: "None; assembled for this benchmark"
-      data: "TUM-HER2-TwoScans, Technical University of Munich (gated Hub release SchuefflerLab/tum-her2-twoscans)."
+      data: "TUM-HER2-TwoScans, Technical University of Munich: public Hub release with gated access (access form, granted automatically), https://huggingface.co/datasets/SchuefflerLab/tum-her2-twoscans"
       license: CC BY-NC-ND 4.0
     hf_repo: SchuefflerLab/tum-her2-twoscans
   her2_scanner_at2:
@@ -235,7 +235,7 @@ datasets:
     stain_and_markers: HER2 IHC; slide-level score from the routine report, 0 / 1+ / 2+ / 3+ (50 slides each)
     source:
       paper: "None; assembled for this benchmark"
-      data: "TUM-HER2-TwoScans, Technical University of Munich (gated Hub release SchuefflerLab/tum-her2-twoscans)."
+      data: "TUM-HER2-TwoScans, Technical University of Munich: public Hub release with gated access (access form, granted automatically), https://huggingface.co/datasets/SchuefflerLab/tum-her2-twoscans"
       license: CC BY-NC-ND 4.0
     hf_repo: SchuefflerLab/tum-her2-twoscans
   precise_256_20X:

@@ -260,9 +260,10 @@ GT450 and AT2 scanner tiles. Remove the `--external-test`
 option to attempt all declared external sets, or repeat it for each set in
 the subset you want. The run records the selected sets. When live outputs are included on the
 leaderboard, only a complete evaluation can supply the result for this pair. The scanner sets read the TUM-HER2-TwoScans tiles
-(`SchuefflerLab/tum-her2-twoscans`), which need access granted to the account
-of your `HF_TOKEN`; `uv run python -m scripts.setup_repo datasets --datasets
-her2_scanner_tiles` downloads them.
+(`SchuefflerLab/tum-her2-twoscans`, about 35 GB), a public dataset with gated
+access: submit its access form on the Hub once with the account of your
+`HF_TOKEN` (access is granted automatically), then `uv run python -m
+scripts.setup_repo datasets --datasets her2_scanner_tiles` downloads them.
 
 `--device mps` is for macOS. On Linux, drop it on a machine with an NVIDIA
 GPU (every model config says `cuda`), or use `--device cpu` on one without.
