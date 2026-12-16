@@ -146,23 +146,65 @@ automatically once the account of `HF_TOKEN` submits the access form on its
 Hub page.
 See `docs/running.md#her2-cross-scanner-robustness`.
 
-The two ADEL QWK columns take their intervals from bootstrap reports under
-`docs/leaderboard/data/`. A new model joins them with its own report
-directory, `bootstrap-<model>-<date>/`, made from its prediction copies
-(`scripts/copy_run.py`) and listed in `BOOTSTRAPS` of
-`docs/leaderboard/build_her2_robustness.py` and in the interval export
-command (`docs/results_format.md`): a maintainer step. The `SOURCE.md` of
-`bootstrap-mettle15-2026-12-16/` gives how that one was made. Then:
+The two ADEL QWK columns, like every other board column of a new model,
+take their intervals from the model's own bootstrap report directory,
+`docs/leaderboard/data/bootstrap-<model>-<date>/`. Making it is a
+maintainer step: it reads the runs' prediction tables, which are not
+public. `bootstrap-mettle15-2026-12-16/` is a finished example.
+
+```bash
+# 1. Copy each run of section 3 where the bootstrap reads it: the result
+#    under data/out/results/ and the predictions under results_predictions/.
+#    One call per dataset; the adel run also carries HER2Match and both
+#    scanners, and the deepliif_256_20X run carries BC-DeepLIIF.
+uv run --no-sync python scripts/copy_run.py \
+    "$OUTPUT_DIR/results/<dataset>/<model>/[cls/]benchmark/<timestamp>" \
+    --dataset <dataset> --model <model> --gpu-class <a100|h100|gh200>
+# 2. Intervals on every board column for this model alone, with the default
+#    2,000 draws at seed 0. CPU-bound: run it on a compute node.
+#    `--all-columns` takes no `--models`, hence the Python call.
+uv run --no-sync python -c 'from pathlib import Path
+from scripts.paired_bootstrap import run_all_columns
+run_all_columns(Path("docs/leaderboard/data/bootstrap-<model>-<date>"), models=["<model>"])'
+```
+
+3. By hand for now, as in `bootstrap-mettle15-2026-12-16/`. In each column
+   of the new `index.json`, add `report_sha256` (the SHA-256 of that
+   column's report), `input_options` (`allow_old_protocol`,
+   `allow_unattributed`, `allow_incomplete` and `skip_missing`, all
+   false) and `point_replay_status: "verified_against_source_predictions"`.
+   Add `point_replay_status` only where the report has
+   `reproduces_stored_values: true`. `build_intervals` refuses the
+   directory without these fields. Then write `SHA256SUMS` over every
+   other file, and a `SOURCE.md` naming who ran it, on which GPU and from
+   which commit.
+4. List the directory in `BOOTSTRAPS` of
+   `docs/leaderboard/build_her2_robustness.py`, in the interval export
+   command of `docs/results_format.md` (and the interval counts in the
+   paragraph after it) and `docs/running.md`, and in `report_dirs` of
+   `tests/leaderboard/page/test_build_page.py`, whose row counts go up
+   by 22.
+5. Rebuild the robustness table, the board data, the intervals and the
+   page:
 
 ```bash
 make her2-robustness
+uv run --no-sync python -m docs.leaderboard.build_data
+uv run --no-sync python -m docs.leaderboard.build_intervals \
+  --interval-ledger docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv \
+  docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08 \
+  docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08 \
+  docs/leaderboard/data/bootstrap-mettle15-2026-12-16 \
+  docs/leaderboard/data/bootstrap-<model>-<date>
+uv run --no-sync python -m docs.leaderboard.build_page
 ```
 
-A local run also needs `--allow-unattributed` (section 5). Without a
-bootstrap result, `make her2-robustness` leaves the model out (`Skipped
-<model>: no paired bootstrap result`). All of this writes into the
-checkout: for a preview, `git restore docs/leaderboard/data` and
-`git clean -fd data/out/results` undo it.
+A local run also needs `allow_unattributed=True` in step 2 (section 5).
+Without a bootstrap result, `make her2-robustness` leaves the model out
+(`Skipped <model>: no paired bootstrap result`). All of this writes into
+the checkout. For a preview, `git restore docs/leaderboard/data` and
+`git clean -fd data/out/results` undo it. `results_predictions/` is
+ignored by git, so remove the model's copies there by hand.
 
 ## 5. The page, with your run
 
