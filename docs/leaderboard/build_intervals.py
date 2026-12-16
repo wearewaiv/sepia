@@ -10,6 +10,10 @@ from pathlib import Path
 
 from leaderboard.registry import MODELS
 
+#: The leaderboard's data directory: `results.json`, `test_intervals.csv`
+#: and the bootstrap report directories.
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
 FIELDS = (
     "dataset",
     "model",
@@ -87,6 +91,19 @@ def validate_report(report, *, column, settings, index_entry):
             raise ValueError(
                 f"{column}/{model}: report lacks a recomputed point value"
             )
+
+
+def report_dirs(data_dir: Path = DATA_DIR) -> list[Path]:
+    """The bootstrap report directories of `data_dir`, in name order: every
+    `bootstrap-*/` directory. A new model's directory is read once it is
+    there; nothing lists it. A `<name>.partial` directory, where
+    `run_all_columns` builds one, is left out until the run renames it.
+    """
+    return sorted(
+        path
+        for path in Path(data_dir).glob("bootstrap-*")
+        if path.is_dir() and not path.name.endswith(".partial")
+    )
 
 
 def read_reports(directory, datasets):
@@ -313,10 +330,16 @@ def export(
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reports", type=Path, nargs="+")
     parser.add_argument(
-        "--data-dir", type=Path, default=Path(__file__).parent / "data"
+        "reports",
+        type=Path,
+        nargs="*",
+        help=(
+            "Bootstrap report directories. Default: every bootstrap-*/ "
+            "directory of --data-dir."
+        ),
     )
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument(
         "--allow-missing",
         action="store_true",
@@ -348,7 +371,7 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     export(
         args.data_dir,
-        args.reports,
+        args.reports or report_dirs(args.data_dir),
         interval_ledger=args.interval_ledger,
         allow_missing=args.allow_missing,
         merge_existing=args.merge_existing,

@@ -178,12 +178,12 @@ run_all_columns(Path("docs/leaderboard/data/bootstrap-<model>-<date>"), models=[
    directory without these fields. Then write `SHA256SUMS` over every
    other file, and a `SOURCE.md` naming who ran it, on which GPU and from
    which commit.
-4. List the directory in `BOOTSTRAPS` of
-   `docs/leaderboard/build_her2_robustness.py`, in the interval export
-   command of `docs/results_format.md` (and the interval counts in the
-   paragraph after it) and `docs/running.md`, and in `report_dirs` of
-   `tests/leaderboard/page/test_build_page.py`, whose row counts go up
-   by 22.
+4. Nothing else lists the directory. `make her2-robustness` and
+   `build_intervals` read every `docs/leaderboard/data/bootstrap-*/`
+   directory, and the page tests count cells from the registry. Both
+   builders refuse a model with two different reports, so a rerun of a
+   model that already has intervals needs a maintainer's decision about
+   the older directory.
 5. Rebuild the robustness table, the board data, the intervals and the
    page:
 
@@ -191,11 +191,7 @@ run_all_columns(Path("docs/leaderboard/data/bootstrap-<model>-<date>"), models=[
 make her2-robustness
 uv run --no-sync python -m docs.leaderboard.build_data
 uv run --no-sync python -m docs.leaderboard.build_intervals \
-  --interval-ledger docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv \
-  docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08 \
-  docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08 \
-  docs/leaderboard/data/bootstrap-mettle15-2026-12-16 \
-  docs/leaderboard/data/bootstrap-<model>-<date>
+  --interval-ledger docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv
 uv run --no-sync python -m docs.leaderboard.build_page
 ```
 

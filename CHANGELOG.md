@@ -20,6 +20,10 @@ All notable changes to this project are documented in this file.
   granted automatically once the access form is submitted. Its pin moves to the
   release commit `ab561ef`, which holds the same data files as the previous pin
   `033b494`. The Datasets page gives its citation, licence terms and access.
+- The HER2 robustness table and the interval export read every bootstrap report
+  directory, `docs/leaderboard/data/bootstrap-*/`, so a new model's directory needs
+  no edit to code, docs or tests. A model with two different reports is refused. The
+  2026-12-08 ADEL/HER2Match `SOURCE.md` is back to its original text.
 
 ### Removed
 

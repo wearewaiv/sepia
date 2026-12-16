@@ -17,7 +17,7 @@ import shutil
 import pytest
 
 from docs.leaderboard import build_page as bp
-from docs.leaderboard.build_intervals import export
+from docs.leaderboard.build_intervals import export, report_dirs
 from docs.leaderboard.build_intervals import main as intervals_main
 
 
@@ -684,8 +684,19 @@ def test_checkout_board_has_a_matching_interval_for_every_cell(tmp_path):
     )
 
     page = bp.load_inputs(tmp_path)
-    assert len(page["results"]) == 484
-    assert sum(len(values) for values in page["intervals"].values()) == 484
+    # Every model on each of the 22 board columns, each cell with its
+    # interval. The counts follow the registry, so a new model's data needs
+    # no edit here.
+    cells = {(r["datasetId"], r["modelId"]) for r in page["results"]}
+    columns = {dataset for dataset, _ in cells}
+    assert len(columns) == 22
+    assert cells == {
+        (dataset, model) for dataset in columns for model in models
+    }
+    assert len(page["results"]) == len(cells)
+    assert sum(len(values) for values in page["intervals"].values()) == len(
+        cells
+    )
     assert {r["modelId"] for r in page["results"]} == models
     rows = {(r["datasetId"], r["modelId"]): r for r in page["results"]}
     assert all(
@@ -696,7 +707,7 @@ def test_checkout_board_has_a_matching_interval_for_every_cell(tmp_path):
     )
 
 
-def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
+def test_checked_interval_inputs_recreate_the_committed_csv(tmp_path):
     from docs.leaderboard.build_data import REPO_ROOT
 
     data = tmp_path / "data"
@@ -706,13 +717,7 @@ def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
     )
     export(
         data,
-        [
-            REPO_ROOT
-            / "docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08",
-            REPO_ROOT
-            / "docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08",
-            REPO_ROOT / "docs/leaderboard/data/bootstrap-mettle15-2026-12-16",
-        ],
+        report_dirs(),
         interval_ledger=REPO_ROOT
         / "docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv",
     )
@@ -722,14 +727,10 @@ def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
         REPO_ROOT / "docs/leaderboard/data/test_intervals.csv"
     ).read_bytes()
     assert rebuilt == committed
-    assert len(rebuilt.decode().splitlines()) == 485
+    shown = json.loads((data / "results.json").read_text())
+    n_cells = sum(1 for r in shown if r["value"] is not None)
+    assert len(rebuilt.decode().splitlines()) == n_cells + 1
     before_mtime = (data / "test_intervals.csv").stat().st_mtime_ns
-    report_dirs = [
-        REPO_ROOT / "docs/leaderboard/data/bootstrap-her2-scanner-2026-12-08",
-        REPO_ROOT
-        / "docs/leaderboard/data/bootstrap-adel-her2match-h100-2026-12-08",
-        REPO_ROOT / "docs/leaderboard/data/bootstrap-mettle15-2026-12-16",
-    ]
     ledger = (
         REPO_ROOT
         / "docs/leaderboard/data/interval-ledger-2026-11-30/intervals.csv"
@@ -738,16 +739,63 @@ def test_checked_interval_inputs_recreate_the_committed_484_row_csv(tmp_path):
         "--check",
         "--data-dir",
         str(data),
-        *map(str, report_dirs),
+        *map(str, report_dirs()),
         "--interval-ledger",
         str(ledger),
     ]
     intervals_main(args)
     assert (data / "test_intervals.csv").read_bytes() == committed
     assert (data / "test_intervals.csv").stat().st_mtime_ns == before_mtime
+    # Without directories, the check reads every bootstrap-*/ directory
+    # beside the committed CSV.
+    intervals_main(["--check", "--interval-ledger", str(ledger)])
 
     changed = committed + b"\n"
     (data / "test_intervals.csv").write_bytes(changed)
     with pytest.raises(ValueError, match="does not match"):
         intervals_main(args)
     assert (data / "test_intervals.csv").read_bytes() == changed
+
+
+def test_report_dirs_are_every_bootstrap_directory_but_a_partial_one(tmp_path):
+    for name in (
+        "bootstrap-b-2026-12-16",
+        "bootstrap-a-2026-12-08",
+        "bootstrap-c-2026-12-20.partial",
+        "interval-ledger-2026-11-30",
+    ):
+        (tmp_path / name).mkdir()
+    (tmp_path / "bootstrap-notes.txt").write_text("")
+
+    assert [p.name for p in report_dirs(tmp_path)] == [
+        "bootstrap-a-2026-12-08",
+        "bootstrap-b-2026-12-16",
+    ]
+
+
+def test_her2_robustness_reads_every_directory_and_refuses_a_conflict(
+    tmp_path, monkeypatch
+):
+    from docs.leaderboard import build_her2_robustness as robustness
+
+    def report(directory, models):
+        (tmp_path / directory).mkdir(exist_ok=True)
+        (tmp_path / directory / "her2_scanner_gt450.json").write_text(
+            json.dumps({"models": models})
+        )
+
+    monkeypatch.setattr(robustness, "DATA", tmp_path)
+    report("bootstrap-old-2026-12-08", {"m1": {"value": 0.5}})
+    report("bootstrap-new-2026-12-16", {"m2": {"value": 0.7}})
+    (tmp_path / "bootstrap-ledgerless-2026-12-10").mkdir()
+    assert robustness.scanner_cells("gt450") == {
+        "m1": {"value": 0.5},
+        "m2": {"value": 0.7},
+    }
+
+    report("bootstrap-same-2026-12-17", {"m1": {"value": 0.5}})
+    assert robustness.scanner_cells("gt450")["m1"] == {"value": 0.5}
+
+    report("bootstrap-rerun-2026-12-18", {"m2": {"value": 0.8}})
+    with pytest.raises(ValueError, match="m2: different her2_scanner_gt450"):
+        robustness.scanner_cells("gt450")
