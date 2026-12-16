@@ -98,6 +98,30 @@ class TestMihicSampleIds:
 
         assert sorted(df["stain"]) == ["CD20", "CD3"]
 
+    def test_the_csv_does_not_depend_on_the_listing_order(self, tmp_path):
+        """A directory listing follows the file system: two extractions of
+        the same archive list the tiles in different orders. The CSV must
+        come out byte for byte the same, or the same seed trains on other
+        batches.
+        """
+        data_dir = tmp_path / "data"
+        paths = _tree(
+            data_dir,
+            [
+                *self.COLLIDING,
+                ("train", "Tumor", "0012-CD20-2-03.png"),
+                ("val", "Stroma", "0001-HE-1-01.png"),
+            ],
+        )
+        first, second = tmp_path / "first.csv", tmp_path / "second.csv"
+
+        step2_generate_metadata(data_dir, paths, first)
+        step2_generate_metadata(data_dir, paths[::-1], second)
+
+        assert first.read_bytes() == second.read_bytes()
+        ids = pd.read_csv(first)["id"].tolist()
+        assert ids == sorted(ids)
+
     def test_a_genuine_duplicate_path_is_refused(self, tmp_path):
         """Belt and braces: if the same file is ever listed twice, the
         generator must refuse rather than emit an ambiguous id.

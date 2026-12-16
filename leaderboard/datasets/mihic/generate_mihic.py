@@ -77,6 +77,12 @@ def step2_generate_metadata(
     Preserve published split folders and parse stain from the stem's second
     dash-separated field. IDs are relative paths without extensions: stems
     repeat across folders. Reject duplicate IDs before writing the CSV.
+
+    Rows are written sorted by id, whatever order `image_paths` arrives in:
+    a directory listing follows the file system, so two extractions of the
+    same archive list the tiles differently. The feature cache's identity
+    ignores row order, but training does not: the order of the rows sets
+    the batches a seed draws.
     """
     data_list = []
     for image_path in tqdm(image_paths, desc="Building metadata"):
@@ -92,6 +98,7 @@ def step2_generate_metadata(
             image_class,
             str(image_path.relative_to(data_dir)),
         ))
+    data_list.sort()  # by id, each row's first field
 
     metadata_path.parent.mkdir(parents=True, exist_ok=True)
     frame = pd.DataFrame(
