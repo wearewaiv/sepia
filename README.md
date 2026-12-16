@@ -30,7 +30,7 @@ Sepia also evaluates pathology FMs robustness using a unique paired HER2 dataset
 
 ## News
 
-- **16 December 2026, v0.2.0.** [Mettle 1.5](https://huggingface.co/slideflow-labs/mettle-1.5) (Slideflow Labs), a scanner-robust fine-tune of H-optimus-0, joins the [leaderboard](https://wearewaiv.github.io/sepia/leaderboard/) and replaces the Mettle 1 pre-release. It ranks 10th of 22 overall and 3rd in HER2 scanner robustness.
+- **16 December 2026, v0.2.0.** [Mettle 1.5](https://huggingface.co/slideflow-labs/mettle-1.5) (Slideflow Labs), a scanner-robust fine-tune of H-optimus-0, joins the [leaderboard](https://wearewaiv.github.io/sepia/leaderboard/) and replaces the Mettle 1 pre-release. It ranks 10th of 22 overall and 3rd in HER2 scanner robustness. Thanks to [@siddhir](https://github.com/siddhir) for contributing it ([#2](https://github.com/wearewaiv/sepia/pull/2)).
 
 
 ## Get started
