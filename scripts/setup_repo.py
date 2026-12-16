@@ -239,6 +239,18 @@ def _failures(dataset_results) -> list[str]:
     return [r.name for r in dataset_results if r.status == "failed"]
 
 
+#: Statuses of a model whose weights should be cached but are not: a Hub
+#: error (rate limit, network) or a failed download. Retrying can fix them.
+#: `no_token`, `gated_denied` and `not_found` are access states: setup
+#: reports them without failing, since nobody holds every gate.
+MODEL_FAILURE_STATUSES = ("error", "weights_download_failed")
+
+
+def _model_failures(model_results) -> list[str]:
+    """Return models whose weights failed to cache, for a nonzero exit."""
+    return [r.name for r in model_results if r.status in MODEL_FAILURE_STATUSES]
+
+
 def _print_table(title: str, rows: list[tuple[str, str, str]]) -> None:
     table = Table(title=title)
     table.add_column("Name")
@@ -347,6 +359,12 @@ def models(
     """Check HuggingFace access and cache weights for every in-scope model."""
     results = run_models(only=model or None)
     _print_table("Models", [(r.name, r.status, r.detail) for r in results])
+    if failed := _model_failures(results):
+        console.print(
+            f"[red]Weights not cached: {', '.join(failed)}. "
+            "Run the command again.[/red]"
+        )
+        raise typer.Exit(code=1)
 
 
 @app.command(name="smoke-test")
@@ -402,7 +420,10 @@ def run_all(
     _print_table(
         "Models", [(r.name, r.status, r.detail) for r in model_results]
     )
-    # Missing model gates/tokens are expected; report them without failing setup.
+    # Missing model gates/tokens are expected; report them without failing
+    # setup. A Hub error or a failed download is not: those weights are
+    # missing on the offline compute nodes.
+    problems.extend(f"model {name}" for name in _model_failures(model_results))
 
     console.print("[bold]== Step 5/5: smoke-test ==[/bold]")
     smoke_dataset = _pick_smoke_dataset(dataset_results)

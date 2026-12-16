@@ -30,6 +30,7 @@ nav:
   - Guides:
       - Adding a model: adding_a_model.md
       - Results format: results_format.md
+      - Reproducibility: reproducibility.md
   # Generated from the root CONTRIBUTING.md by docs/hooks.py.
   - Contributing: contributing.md
 
