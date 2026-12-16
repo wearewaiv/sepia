@@ -35,16 +35,17 @@ HUB_DATASET_REVISIONS: dict[str, str] = {
     "wearewaiv/precise_256_20X": "9c9d5ec7f9620f96d3ca4b960e6e495751e41945",
     "wearewaiv/dlbcl_morph_tma": "4c88e07ba055328340d8af56a753871fce9062fd",
     "SchuefflerLab/tum-her2-twoscans": (
-        "033b494bb8da4593dddb933fd60f682035cc33d7"
+        "ab561ef21599af577e051392e3381d97d90caef2"
     ),
 }
 
-#: The commit each wearewaiv mirror was pinned at -> the commit that replaced
-#: it when the mirror's Hub history was squashed to one commit (10 December
-#: 2026). Only the card and its images changed after those pins, so both
-#: commits hold the same data files, byte for byte. A download recorded at the
-#: old commit is kept as it is: its record, part of the features-cache
-#: fingerprint (`dataset_identity`), is not rewritten.
+#: The commit each Hub dataset was pinned at -> the commit that replaced it
+#: when its Hub history was squashed to one commit (the wearewaiv mirrors on
+#: 10 December 2026, TUM-HER2-TwoScans on 16 December). Only the card and
+#: its images changed after those pins, so both commits hold the same data
+#: files, byte for byte. A download recorded at the old commit is kept as it
+#: is: its record, part of the features-cache fingerprint
+#: (`dataset_identity`), is not rewritten.
 SQUASHED_REVISIONS: dict[str, str] = {
     # adel-her2
     "1ce8339c8a7539e58e87e027893d5dabcd8818b4": "25231c0245f512fe85ed0d20e54fff03f4da151d",
@@ -82,6 +83,8 @@ SQUASHED_REVISIONS: dict[str, str] = {
     "e6360034191ed7cde34398ed3c04c72069c537d0": "9c9d5ec7f9620f96d3ca4b960e6e495751e41945",
     # dlbcl_morph_tma
     "0fefa0683d7c599cd0f895bd3e7f50067e174966": "4c88e07ba055328340d8af56a753871fce9062fd",
+    # tum-her2-twoscans
+    "033b494bb8da4593dddb933fd60f682035cc33d7": "ab561ef21599af577e051392e3381d97d90caef2",
 }
 
 #: TUM-HER2-TwoScans, the HER2 scanner tile set: adel's external HER2 tests and
